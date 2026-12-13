@@ -1,0 +1,9 @@
+#!/bin/sh
+# 由 greetd 呼叫：在登入的那個 VT 上 startx（~/.xinitrc 照常執行；沒有 .xinitrc 就直接 startxfce4）
+# Called by greetd: run startx on the login VT (uses ~/.xinitrc if present, else startxfce4).
+mkdir -p "$HOME/.local/state"
+if [ -f "$HOME/.xinitrc" ]; then
+  exec startx -- vt"${XDG_VTNR:-8}" -keeptty > "$HOME/.local/state/xfce-x.log" 2>&1
+else
+  exec startx /usr/bin/startxfce4 -- vt"${XDG_VTNR:-8}" -keeptty > "$HOME/.local/state/xfce-x.log" 2>&1
+fi

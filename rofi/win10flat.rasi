@@ -1,0 +1,103 @@
+/* Win10Flat：Windows 10 風格的 rofi 主題（自製）
+ * 淺色；想要深色就把下面 * { } 裡的「深色」那幾行取消註解、淺色那幾行註解掉 */
+* {
+    /* 淺色 */
+    bg:       #ffffff;
+    bg-alt:   #f2f2f2;
+    fg:       #000000;
+    muted:    #6d6d6d;
+    sel:      #cce8ff;
+    sel-bd:   #99d1ff;
+    /* 深色
+    bg:       #202020;
+    bg-alt:   #2b2b2b;
+    fg:       #ffffff;
+    muted:    #a0a0a0;
+    sel:      #0f4d7a;
+    sel-bd:   #1a6aa6;
+    */
+    accent:   #0078d7;
+
+    font: "JetBrains Mono 11";
+    background-color: transparent;
+    text-color: @fg;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 640px;
+    background-color: @bg;
+    border: 1px;
+    border-color: @accent;
+}
+
+mainbox {
+    children: [ inputbar, message, listview ];
+}
+
+inputbar {
+    children: [ textbox-icon, entry ];
+    background-color: @bg-alt;
+    border: 0 0 2px 0;
+    border-color: @accent;
+    padding: 10px 12px;
+    spacing: 10px;
+}
+textbox-icon {
+    expand: false;
+    str: "⌕";
+    font: "JetBrains Mono 15";
+    text-color: @muted;
+    vertical-align: 0.5;
+}
+entry {
+    placeholder: "在這裡輸入要搜尋的內容";
+    placeholder-color: @muted;
+    cursor-color: @fg;
+    vertical-align: 0.5;
+}
+
+message {
+    padding: 6px 12px;
+    background-color: @bg-alt;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: true;
+    scrollbar: false;
+    padding: 4px 0;
+}
+
+element {
+    padding: 6px 12px;
+    spacing: 10px;
+    border: 1px;
+    border-color: transparent;
+}
+element normal.normal, element alternate.normal { background-color: transparent; text-color: @fg; }
+element selected.normal {
+    background-color: @sel;
+    border-color: @sel-bd;
+    text-color: @fg;
+}
+element normal.active, element alternate.active { text-color: @accent; }
+element selected.active { background-color: @sel; border-color: @sel-bd; text-color: @accent; }
+element normal.urgent, element alternate.urgent, element selected.urgent { text-color: #e81123; }
+
+element-icon {
+    size: 24px;
+    vertical-align: 0.5;
+    background-color: inherit;
+}
+element-text {
+    vertical-align: 0.5;
+    background-color: inherit;
+    text-color: inherit;
+}

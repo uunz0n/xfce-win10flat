@@ -1,0 +1,4 @@
+# 名稱=指令（第一行是預設；之後會記住上次選的）
+# Name=command (first line is the default; the last choice is remembered)
+Sway=sway
+Xfce=/usr/local/bin/xfce-run
