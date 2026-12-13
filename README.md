@@ -26,7 +26,7 @@ A flat, square-cornered, Windows-10-style theme for Xfce: GTK3/GTK4 + xfwm4, a m
 
 ```sh
 sudo apt install --no-install-recommends python3 libglib2.0-bin
-git clone https://github.com/<你的帳號>/win10flat
+git clone https://github.com/uunz0n/win10flat
 cd win10flat
 bash install.sh
 ```
